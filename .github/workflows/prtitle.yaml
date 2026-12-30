@@ -3,19 +3,14 @@ name: PR Title
 on:
   pull_request:
     types:
-      - opened
-      - edited
-      - synchronize
-      - reopened
+    - opened
+    - edited
+    - synchronize
+    - reopened
+
+permissions:
+  contents: read
 
 jobs:
-  check:
-    runs-on: ubuntu-latest
-
-    steps:
-    - uses: astral-sh/setup-uv@v7
-
-    - name: Check PR Title
-      env:
-        PR_TITLE: ${{ github.event.pull_request.title }}
-      run: uvx commitlint "$PR_TITLE"
+  check-title:
+    uses: ApeWorX/.github/.github/workflows/prtitle.yaml@main
